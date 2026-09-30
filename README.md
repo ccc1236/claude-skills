@@ -13,6 +13,7 @@ claude plugin install <skill>@claude-skills
 | Plugin | What it does |
 |--------|--------------|
 | [`ship-audit`](plugins/ship-audit/) | Security and robustness audit for an app before or after you ship it: self-hosted tools, VPS/homelab services, and apps on managed platforms (Supabase, Vercel, Firebase, Netlify). |
+| [`design-pass`](plugins/design-pass/) | Pre-ship design pass over a running web UI: measures contrast, focus, target size, reflow and layout shift at real breakpoints, proves each finding, and keeps a design decisions ledger. Includes UX guidelines from [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT, see [THIRD_PARTY.md](plugins/design-pass/THIRD_PARTY.md)). |
 
 ## Layout
 ```

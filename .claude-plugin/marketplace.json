@@ -10,6 +10,11 @@
       "name": "ship-audit",
       "description": "Security and robustness audit for an app before or after you ship it.",
       "source": "./plugins/ship-audit"
+    },
+    {
+      "name": "design-pass",
+      "description": "Pre-ship design pass over a running web UI, with measured findings and a design decisions ledger.",
+      "source": "./plugins/design-pass"
     }
   ]
 }

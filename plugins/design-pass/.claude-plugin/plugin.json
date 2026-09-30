@@ -1,0 +1,11 @@
+{
+  "name": "design-pass",
+  "version": "0.1.0",
+  "description": "Pre-ship design pass over a running web UI: measures contrast, focus, target size, reflow and layout shift at real breakpoints, proves each finding, and keeps a design decisions ledger so settled choices aren't re-raised.",
+  "author": {
+    "name": "ccc1236",
+    "url": "https://github.com/ccc1236"
+  },
+  "repository": "https://github.com/ccc1236/claude-skills",
+  "license": "MIT"
+}

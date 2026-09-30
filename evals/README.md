@@ -26,6 +26,7 @@ copy of skill-creator's eval script, see `tools/skill-creator-eval/CHANGES.md`.
 |-------|---------|-------------|--------|
 | ship-audit | 1.2.0 | original, 983 chars | 20/20 (30/30 fired, 0/30 false) |
 | ship-audit | 1.2.1 | shortened, 479 chars | 20/20 (30/30 fired, 0/30 false) |
+| design-pass | 0.1.0 | original, 476 chars | 20/20 (30/30 fired, 0/30 false) |
 
 Runs used Opus 5.5 with the author's global Claude Code setup loaded (other plugins and
 hooks), so they reflect real triggering on that machine rather than a clean room.

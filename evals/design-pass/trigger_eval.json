@@ -1,0 +1,22 @@
+[
+  {"query": "launching my portfolio site on friday, it's plain html/css on cloudflare pages. can you give the UI a once-over first? mostly worried it looks broken on phones", "should_trigger": true},
+  {"query": "Before we ship the new pricing page can you do a proper design QA pass? Next.js + Tailwind, `npm run dev` runs it on :3000. Check contrast, keyboard stuff, mobile, the works.", "should_trigger": true},
+  {"query": "my sveltekit app looks fine on my laptop but a friend said the buttons are tiny and the text is hard to read on her phone. can you check it properly? repo is ./divac", "should_trigger": true},
+  {"query": "we added a dark mode to the dashboard last sprint. can you go through the running app and check nothing is unreadable or invisible in dark mode before we turn it on for everyone", "should_trigger": true},
+  {"query": "polish pass please: the flask admin pages at localhost:5000 were built fast and I want them to not look janky before the ops team starts using them", "should_trigger": true},
+  {"query": "Our homepage jumps around while it loads and the cookie banner covers the nav. Can you look at the live staging site and tell me everything that's off visually, with evidence?", "should_trigger": true},
+  {"query": "can you check my landing page at 375, 768 and 1440 and tell me what breaks? it's served from ./dist", "should_trigger": true},
+  {"query": "I keep eyeballing this web app and I'm sure there are UI issues I'm blind to. Can you run it and do a pre-launch UI review, and write down the design decisions we've settled so we stop re-arguing them?", "should_trigger": true},
+  {"query": "tabbing through my site I can't see where focus is half the time, and a client asked if we're accessible. can you go through the whole thing in the browser and report what fails?", "should_trigger": true},
+  {"query": "about to send the new signup flow to users. can you sanity check the UI end to end, all the states (errors, loading, empty), on mobile and desktop?", "should_trigger": true},
+  {"query": "design a landing page for my sister's bakery, something warm that doesn't look like every other template", "should_trigger": false},
+  {"query": "pick colors for this stacked bar chart of monthly revenue by region, 6 regions, needs to work in dark mode", "should_trigger": false},
+  {"query": "is my supabase + nextjs app safe to launch? worried about leaked keys and the RLS policies", "should_trigger": false},
+  {"query": "here's a screenshot of my onboarding mockup from figma, what do you think of the hierarchy and copy?", "should_trigger": false},
+  {"query": "this flex child won't shrink below its content width and it's overflowing the card, how do I fix it? css attached", "should_trigger": false},
+  {"query": "what's the difference between WCAG 2.5.5 and 2.5.8? studying for an accessibility cert", "should_trigger": false},
+  {"query": "convert this bootstrap 4 navbar to tailwind, keep the same breakpoints", "should_trigger": false},
+  {"query": "run a lighthouse performance audit on https://example.com and explain the LCP number", "should_trigger": false},
+  {"query": "our iOS app in SwiftUI has cramped settings screens, can you suggest a better layout for the settings view?", "should_trigger": false},
+  {"query": "write the error message copy for a failed payment and an expired card", "should_trigger": false}
+]
