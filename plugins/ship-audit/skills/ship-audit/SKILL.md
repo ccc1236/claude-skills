@@ -272,6 +272,22 @@ handled and the code disagrees, you've found a bug hiding behind its own documen
 once. Grep for the pattern before moving on - a scoping bug fixed in one query is usually
 present in two more written by the same hand on the same day.
 
+**Have someone else try to disprove it.** Whoever found a bug wants it to be real, so they stop
+at the first result that fits and miss where the input is handled after all. Once a finding has
+its evidence, hand it to a fresh sub-agent with only the claim, the location and the evidence
+(commands and output), not your reasoning. Ask it to disprove the finding: look for handling
+elsewhere, re-run the reproduction, and check whether the precondition really holds in this
+deployment's shape. The same "Test safely" rules bind it. One verifier per finding; there are
+three outcomes:
+
+- **Confirmed** - it reproduced the finding independently. Report it.
+- **Unverified** - it couldn't test safely. Report it as unverified, with the exact open
+  question.
+- **Rejected** - it disproved the finding. Drop it; mention it under Clean if that's useful.
+
+If sub-agents aren't available, re-check the finding yourself as if someone else had made it,
+and say in the report that it was self-verified.
+
 ## Step 5 - Report
 
 Rank by realistic impact **in this app's shape**, not by generic severity labels. A crash
@@ -280,8 +296,8 @@ route.
 
 - **Clean** - categories checked that came back genuinely fine, briefly. Real information, and
   it stops the report reading as a wall of complaints.
-- **Findings**, ranked, each with what it is, how it fails concretely, how you verified it, and
-  what fixing it takes.
+- **Findings**, ranked, each with what it is, how it fails concretely, how you verified it
+  (independently or self-verified), and what fixing it takes.
 - **Not applicable** - what you skipped and why.
 - **Decisions needed** - choices rather than defects: a permissions question, a policy call, a
   cost tradeoff. Present the tradeoff; don't pick silently.
@@ -309,6 +325,7 @@ Don't fix during the audit. Report first, let the user choose, then work through
 
 - Running a checklist written for a different deployment shape
 - Reporting inspection as if it were verification
+- Confirming your own finding with the same reasoning that produced it
 - Active testing against production without permission, or with side effects nobody agreed to
 - Confirming data-shape claims against an empty or non-production database
 - Re-raising decisions the project already settled
