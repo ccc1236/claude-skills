@@ -1,0 +1,22 @@
+[
+  {"query": "can you draft an email to my landlord asking to move the lease renewal to march? i'll send it from my own account so it needs to sound like me, not a bot", "should_trigger": true},
+  {"query": "humanize this please:\n\nI am thrilled to announce that our team has achieved a pivotal milestone, underscoring our unwavering commitment to excellence and fostering a vibrant culture of innovation.", "should_trigger": true},
+  {"query": "my linkedin post about leaving my job sounds like ChatGPT wrote it. can you fix it so it reads like a person? draft is in post.txt", "should_trigger": true},
+  {"query": "Before I submit this cover letter can you check it for AI tells? I used an assistant for the first draft and I'm worried the recruiter will notice. It's in ./cover_letter.md", "should_trigger": true},
+  {"query": "write a short bio for my conference talk page, 80 words, first person. I'm a network engineer who builds homelab tooling. it'll go out under my name", "should_trigger": true},
+  {"query": "why does this paragraph sound so AI-written? I can't put my finger on it: \"Nestled in the heart of the city, the cafe boasts a rich history and serves as a testament to the community's enduring spirit.\"", "should_trigger": true},
+  {"query": "reply to this slack thread for me, I want to tell the team the deploy slipped to thursday without it sounding robotic or overly corporate", "should_trigger": true},
+  {"query": "make this release announcement less robotic, it's going on our company blog under my byline: release_notes_draft.md", "should_trigger": true},
+  {"query": "I wrote this thank-you note to my old manager but rewrote it with an AI tool and now it sounds weird. can you make it sound human again without changing what I'm saying", "should_trigger": true},
+  {"query": "scan this README intro for stuff that reads like AI slop before I post the repo publicly, tell me what to change", "should_trigger": true},
+  {"query": "translate this email into Tagalog for my tita, keep it polite: \"Hi Tita, we will arrive on Saturday around noon. Please don't cook too much.\"", "should_trigger": false},
+  {"query": "just fix the grammar and spelling in this paragraph, don't change the wording otherwise: their going to the meeting tomorow and we needs the slides", "should_trigger": false},
+  {"query": "summarize this article in 5 bullet points for me: https://example.com/fed-rate-decision-analysis", "should_trigger": false},
+  {"query": "add docstrings and inline comments to the functions in src/parser.py, keep them short", "should_trigger": false},
+  {"query": "explain how a large language model works to someone non-technical, like what is it actually doing when it answers", "should_trigger": false},
+  {"query": "convert this markdown table to CSV", "should_trigger": false},
+  {"query": "what's the difference between GPT-style decoder models and BERT-style encoders?", "should_trigger": false},
+  {"query": "write unit tests for the date parsing helper in utils/dates.ts", "should_trigger": false},
+  {"query": "can you build a classifier that detects whether a support ticket was written by a bot? we have 5k labeled examples in tickets.csv", "should_trigger": false},
+  {"query": "proofread my thesis abstract for typos only, it's academic so keep the formal tone exactly as is", "should_trigger": false}
+]

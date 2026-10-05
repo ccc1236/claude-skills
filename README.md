@@ -14,6 +14,7 @@ claude plugin install <skill>@claude-skills
 |--------|--------------|
 | [`ship-audit`](plugins/ship-audit/) | Security and robustness audit for an app before or after you ship it: self-hosted tools, VPS/homelab services, and apps on managed platforms (Supabase, Vercel, Firebase, Netlify). |
 | [`design-pass`](plugins/design-pass/) | Pre-ship design pass over a running web UI: measures contrast, focus, target size, reflow and layout shift at real breakpoints, proves each finding, and keeps a design decisions ledger. Includes UX guidelines from [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT, see [THIRD_PARTY.md](plugins/design-pass/THIRD_PARTY.md)). |
+| [`humanizer`](plugins/humanizer/) | Write, rewrite or check text so it doesn't read as AI-generated, with a scanner script that flags the tells. Pattern list from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (CC BY-SA 4.0, see [THIRD_PARTY.md](plugins/humanizer/THIRD_PARTY.md)). |
 
 ## Layout
 ```

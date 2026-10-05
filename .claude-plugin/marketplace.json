@@ -15,6 +15,11 @@
       "name": "design-pass",
       "description": "Pre-ship design pass over a running web UI, with measured findings and a design decisions ledger.",
       "source": "./plugins/design-pass"
+    },
+    {
+      "name": "humanizer",
+      "description": "Write, rewrite or check text so it doesn't read as AI-generated.",
+      "source": "./plugins/humanizer"
     }
   ]
 }
