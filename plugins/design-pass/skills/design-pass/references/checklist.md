@@ -20,6 +20,7 @@ column as a hint; rank by this product's shape.
 | Focus order | Follows reading order; no jumps into hidden or off-screen elements | WCAG 2.4.3 (A) | Keyboard walk log |
 | Focus visible | A visible indicator on every focused control | WCAG 2.4.7 (AA) | Screenshot per focus stop that fails |
 | Focus not hidden | The focused control is not entirely covered by sticky headers, banners or overlays | WCAG 2.4.11 (AA) | Screenshot plus bounding boxes |
+| Focus in high contrast | Focus rings use `outline` (a transparent one is fine), not `box-shadow` alone, which forced-colors mode removes | WCAG 2.4.7 (AA) in Windows High Contrast | Focus log `shadowOnly`, or a forced-colors screenshot |
 | Focus indicator strength | At least 2 CSS px outline-equivalent and 3:1 against the unfocused state | WCAG 2.4.13 (AAA), recommendation | Measured contrast of indicator |
 | Text contrast | 4.5:1; 3:1 for large text (at least 24px, or 18.66px bold) | WCAG 1.4.3 (AA) | Measured ratio, element, theme |
 | Non-text contrast | 3:1 for control boundaries, meaningful icons, focus indicators and state (checked, selected) against adjacent colors | WCAG 1.4.11 (AA) | Measured ratio |
@@ -32,6 +33,10 @@ column as a hint; rank by this product's shape.
 | Moving content | Anything that moves or auto-advances for more than 5 seconds can be paused | WCAG 2.2.2 (A) | Observation |
 | Reduced motion | Non-essential animation reduced or removed under `prefers-reduced-motion: reduce` | WCAG 2.3.3 (AAA), recommendation; required in spirit for large parallax or auto-play motion | Emulated setting, or a stylesheet check showing no such rule |
 | Sign-in | Paste and password managers work; no puzzle-only step | WCAG 3.3.8 (AA) | Observation on a test account |
+| Page language | `lang` on `<html>` set to the page's language | WCAG 3.1.1 (A) | Page basics snippet |
+| Page title | A non-empty, specific `<title>` on every page, updated on client-side navigation | WCAG 2.4.2 (A) | Page basics snippet |
+| Iframe names | Every visible iframe has a `title` describing its content | WCAG 4.1.2 (A) | Page basics snippet |
+| Smooth scroll | `scroll-behavior: smooth` only under `prefers-reduced-motion: no-preference`, or reset under `reduce` | Practice; recommendation | Page basics snippet |
 
 ## 2. Layout and reflow
 
@@ -46,6 +51,7 @@ column as a hint; rank by this product's shape.
 | Sticky elements | Fixed headers and bars don't cover content, anchors or focus | Practice, and WCAG 2.4.11 for focus | Screenshot after jumping to an anchor |
 | Mobile inputs | Input font size at least 16px, or iOS Safari zooms the page on focus | Platform behaviour; recommendation | Computed `font-size` of inputs |
 | Line length | Body text roughly 45 to 80 characters per line on desktop | Practice; recommendation | Measured width in characters |
+| User text size | No pixel `font-size` on `html` or `:root`; type sized in `rem` so the user's browser or OS text size applies | Practice; recommendation | Page basics snippet |
 | Viewport meta | `width=device-width`, and zoom not disabled (`user-scalable=no`, `maximum-scale=1`) | WCAG 1.4.4 in effect | Read the tag |
 
 ## 3. Stability

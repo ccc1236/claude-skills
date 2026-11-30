@@ -17,6 +17,7 @@ can be wrong.
 | Viewport | `resize_window` with width and height; under 768 it also emulates a touch phone | `emulate` with `viewport: "375x812x3,mobile,touch"` | `page.setViewportSize` |
 | Dark or light | `resize_window` with `colorScheme` | `emulate` with `colorScheme` | `page.emulateMedia({ colorScheme })` |
 | Reduced motion | Not available; use the stylesheet check below | Not available; same | `page.emulateMedia({ reducedMotion: 'reduce' })` |
+| High contrast | Not available; use the focus log's `shadowOnly` flag | Not available; same | `page.emulateMedia({ forcedColors: 'active' })` |
 | Slow network | Not available | `emulate` with `networkConditions` | Route or CDP throttling |
 | Keyboard | `computer` with `key: "Tab"` | `press_key` | `page.keyboard.press('Tab')` |
 | Screenshot | `computer` screenshot or zoom | `take_screenshot` | `page.screenshot` |
@@ -235,7 +236,9 @@ not reliably trigger `:focus-visible`, so it doesn't prove what users see.
       offscreen: r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth,
       covered: !!top && !el.contains(top) && !top.contains(el),
       outline: s.outlineStyle === 'none' ? 'none' : s.outlineWidth + ' ' + s.outlineStyle + ' ' + s.outlineColor,
-      shadow: s.boxShadow === 'none' ? null : s.boxShadow.slice(0, 60) }); }, 400), true);
+      shadow: s.boxShadow === 'none' ? null : s.boxShadow.slice(0, 60),
+      // Forced colors (Windows High Contrast) removes box-shadow; an outline, even transparent, survives.
+      shadowOnly: s.boxShadow !== 'none' && (s.outlineStyle === 'none' || parseFloat(s.outlineWidth) === 0) }); }, 400), true);
   return 'logging focus; press Tab, then read window.__focusLog';
 })()
 ```
@@ -249,6 +252,11 @@ for:
   measured. Redo those stops more slowly; never read them as missing focus.
 - `outline: none` with no `shadow`: likely no visible focus. Confirm in the screenshot, since
   a border or background change can also be a valid indicator.
+- `shadowOnly: true`: the focus ring is drawn only with `box-shadow`, which forced-colors
+  mode (Windows High Contrast) removes, so high-contrast users see no focus. Where the tool
+  can emulate forced colors, confirm with a screenshot; otherwise report it as inspected. The
+  usual fix keeps the shadow and adds `outline: 2px solid transparent`, which forced colors
+  paints in the system color.
 - `covered: true`: something sits on top of the focused control, often a sticky header.
   Screenshot it (WCAG 2.4.11 fails only if it is entirely hidden).
 - `offscreen: true` for something that isn't a skip link: focus went to hidden content, such
@@ -258,6 +266,58 @@ for:
 
 Open each dialog and menu and check that focus moves into it, stays in it, Escape closes it,
 and focus returns to the control that opened it.
+
+## Page basics and user preferences
+
+Cheap checks that a visual pass skips because nothing looks wrong: the page's language and
+title, iframe names, a root font size that ignores the user's text size setting, and smooth
+scrolling that ignores reduced motion.
+
+```js
+(() => {
+  const html = document.documentElement;
+  const rootPx = [], smooth = [];
+  let smoothReset = false, forcedColorsRules = 0, unreadable = 0;
+  const scan = (list, media) => { for (const r of list) {
+    if (r.media) { const m = r.media.mediaText;
+      if (/forced-colors/.test(m)) forcedColorsRules++;
+      scan(r.cssRules, m); continue; }
+    if (r.cssRules && !r.style) { scan(r.cssRules, media); continue; }
+    if (!r.style || !r.selectorText) continue;
+    const sel = r.selectorText;
+    if (/(^|,)\s*(html|:root)\s*(,|$)/.test(sel) && /px$/.test(r.style.fontSize.trim()))
+      rootPx.push(sel + ' { font-size: ' + r.style.fontSize + ' }' + (media ? ' @media ' + media : ''));
+    const sb = r.style.scrollBehavior;
+    if (sb === 'smooth' && !/prefers-reduced-motion:\s*no-preference/.test(media || '')) smooth.push(sel);
+    if (sb === 'auto' && /prefers-reduced-motion:\s*reduce/.test(media || '')) smoothReset = true; } };
+  for (const sh of document.styleSheets) { try { scan(sh.cssRules); } catch { unreadable++; } }
+  const iframes = [...document.querySelectorAll('iframe')].filter(f => f.getClientRects().length)
+    .map(f => ({ src: (f.getAttribute('src') || '').slice(0, 60),
+      name: f.getAttribute('title') || f.getAttribute('aria-label') || null,
+      hidden: f.getAttribute('aria-hidden') === 'true' }));
+  return {
+    lang: html.getAttribute('lang') || null,
+    title: document.title.trim() || null,
+    iframesWithoutName: iframes.filter(f => !f.name && !f.hidden),
+    rootFontSizeInPx: rootPx,
+    smoothScrollUnguarded: smoothReset ? [] : smooth,
+    forcedColorsRules, crossOriginSheetsNotRead: unreadable };
+})()
+```
+
+- `lang` or `title` null: WCAG 3.1.1 and 2.4.2 (both Level A). Check every page template,
+  not just the home page.
+- `iframesWithoutName`: an iframe needs a `title` naming its content (4.1.2, Level A),
+  for example a map or a video embed.
+- `rootFontSizeInPx`: a pixel font size on `html` or `:root` overrides the text size the
+  user set in their browser or OS. Zoom still works, so it's a recommendation, not a 1.4.4
+  failure. Percentages and `rem` keep the user's setting.
+- `smoothScrollUnguarded`: smooth scrolling declared outside
+  `prefers-reduced-motion: no-preference`, with no `reduce` override setting it back to
+  `auto`. Jumping long distances in an animated scroll is the kind of motion reduced-motion
+  users opt out of.
+- `forcedColorsRules: 0` is not a finding on its own; most pages need none. It matters only
+  alongside `shadowOnly` focus rings or information carried by background colors and images.
 
 ## Layout shift
 

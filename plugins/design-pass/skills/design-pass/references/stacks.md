@@ -27,6 +27,15 @@ section.
 - **Web fonts.** `@font-face` without `font-display: swap` hides text while loading; with it,
   a fallback of very different width shifts the layout. `size-adjust` on the fallback reduces
   the shift.
+- **Smooth scrolling for everyone.** `html { scroll-behavior: smooth }` applies to users who
+  asked for reduced motion too. Put it inside `@media (prefers-reduced-motion: no-preference)`,
+  or reset it to `auto` under `reduce`.
+- **Pixel root font size.** `html { font-size: 16px }` (or `10px` for easier `rem` maths)
+  overrides the reader's browser text size setting. Use a percentage, or leave it unset.
+- **Focus rings drawn with `box-shadow`.** They disappear in Windows High Contrast; pair the
+  shadow with `outline: 2px solid transparent`.
+- **Embeds without a title.** Map, video and form iframes pasted from a provider usually
+  come without a `title`; add one that names the content.
 - **Several pages, one stylesheet.** A fix to a shared class changes every page; check the
   others before calling it done.
 
@@ -74,7 +83,9 @@ section.
 ## Tailwind CSS
 
 - **`outline-none` without a replacement.** `focus:outline-none` on inputs and buttons with
-  no `focus-visible:ring-*`. Grep for `outline-none` and check each hit.
+  no `focus-visible:ring-*`. Grep for `outline-none` and check each hit. Note that `ring-*`
+  is a `box-shadow`, so it vanishes in Windows High Contrast; `outline-hidden` (Tailwind 4)
+  keeps a transparent outline for forced colors, while `outline-none` removes it.
 - **Dynamic class names.** Classes built by string concatenation (`bg-${color}-500`) are
   purged from the build and silently render unstyled. Check the rendered element, not the
   source.

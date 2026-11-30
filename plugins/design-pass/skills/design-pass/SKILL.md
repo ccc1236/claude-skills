@@ -126,8 +126,9 @@ and a severity. It is guidance to check against, not a list to report from.
 
 1. **Accessibility and interaction.** Keyboard reachability and order, visible focus, text
    and non-text contrast, target size, accessible names on icon-only controls, form labels,
-   no information by color alone, reduced motion honoured. These decide whether someone can
-   use the thing at all.
+   no information by color alone, reduced motion honoured, focus that survives high-contrast
+   mode, and the page basics (language, title, iframe names). These decide whether someone
+   can use the thing at all.
 2. **Layout and reflow.** No horizontal scroll at 320 (the WCAG reflow width), 375, 768, 1024
    and 1440 CSS px; nothing
    clipped or overlapping; sticky bars not covering content or focus; readable at 200% zoom;
@@ -214,6 +215,16 @@ Don't fix during the pass. Report first, let the user choose, then work through 
 pick.
 
 - **Fix the cause.** Change the token or the component, not each page that uses it.
+- **Prefer the platform fix.** Several common findings have a small CSS fix that holds up
+  better than script:
+  - focus hidden under a sticky header: `scroll-padding-top` on the scroll container
+  - text that shifts when a web font loads: `font-size-adjust` or `size-adjust` on the
+    fallback
+  - small targets on touch only: enlarge them inside `@media (pointer: coarse)`
+  - focus rings that vanish in high contrast: add `outline: 2px solid transparent`
+
+  If the modern-web-guidance skill is installed, look up the current implementation and
+  browser support for a fix there before writing it. Don't install it as part of the pass.
 - **Re-measure each fix** the way you measured the finding, at the same viewport and theme,
   and check you didn't break a neighbour: a larger target can wrap a toolbar.
 - **Preserve deliberate choices.** A deviation recorded in the ledger stays unless the user
